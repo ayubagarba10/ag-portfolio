@@ -38,7 +38,7 @@ export default function StoryDetail({
     })
   }
 
-  const date = new Date(story.created_at).toLocaleDateString('en-US', {
+  const date = new Date(story.created_at).toLocaleDateString('en-US', { timeZone: 'UTC',
     month: 'long',
     day: 'numeric',
     year: 'numeric',

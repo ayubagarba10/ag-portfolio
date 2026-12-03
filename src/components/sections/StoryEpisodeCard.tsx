@@ -25,7 +25,7 @@ export default function StoryEpisodeCard({
   index: number
 }) {
   const preview = plainText(episode.preview_text || episode.content).slice(0, 400)
-  const date = new Date(episode.created_at).toLocaleDateString('en-US', {
+  const date = new Date(episode.created_at).toLocaleDateString('en-US', { timeZone: 'UTC',
     month: 'long',
     day: 'numeric',
     year: 'numeric',

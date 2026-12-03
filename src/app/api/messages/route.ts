@@ -1,24 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
-import { createClient } from '@/lib/supabase/server'
-
-async function getOwnerFromSession() {
-  const serverClient = await createClient()
-  const { data: { session } } = await serverClient.auth.getSession()
-  if (!session) return null
-
-  const supabase = createServiceClient()
-  const { data: owner } = await supabase
-    .from('owner_profiles')
-    .select('id')
-    .eq('user_id', session.user.id)
-    .single()
-
-  return owner
-}
+import { getSignedInSiteOwner } from '@/lib/site-owner'
 
 export async function GET() {
-  const owner = await getOwnerFromSession()
+  const owner = await getSignedInSiteOwner()
   if (!owner) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const supabase = createServiceClient()
@@ -32,7 +17,7 @@ export async function GET() {
 }
 
 export async function PATCH(request: NextRequest) {
-  const owner = await getOwnerFromSession()
+  const owner = await getSignedInSiteOwner()
   if (!owner) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const { id } = await request.json()

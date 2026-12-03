@@ -42,10 +42,12 @@ function AISuggestButton({
 }) {
   const [loading, setLoading] = useState(false)
   const [suggestion, setSuggestion] = useState('')
+  const [refused, setRefused] = useState('')
 
   async function suggest() {
     if (!text.trim()) return
     setLoading(true)
+    setRefused('')
     const res = await fetch('/api/ai-suggest', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -53,6 +55,7 @@ function AISuggestButton({
     })
     const data = await res.json()
     setSuggestion(data.suggestion || '')
+    setRefused(data.error || '')
     setLoading(false)
   }
 
@@ -67,6 +70,7 @@ function AISuggestButton({
         <Sparkles className="w-3.5 h-3.5" />
         {loading ? 'Thinking…' : 'AI Suggest'}
       </button>
+      {refused && <p role="alert" className="mt-1 text-xs text-rose-400">{refused}</p>}
       {suggestion && (
         <div className="mt-2 p-3 bg-violet-500/10 border border-violet-500/20 rounded-xl text-xs text-white/70 leading-relaxed">
           <p className="mb-2">{suggestion}</p>
@@ -493,6 +497,7 @@ export default function DashboardPage() {
   }
 
   async function deleteProject(id: string) {
+    if (!window.confirm(`Delete the project "${projects.find(x => x.id === id)?.title || 'Untitled'}"? This cannot be undone. Its pictures stay in your Media Library.`)) return
     try {
       const { error } = await supabase.from('projects').delete().eq('id', id)
       if (error) throw error
@@ -566,6 +571,7 @@ export default function DashboardPage() {
   }
 
   async function deleteExperience(id: string) {
+    if (!window.confirm(`Delete the experience "${experiences.find(x => x.id === id)?.role || 'Untitled'}"? This cannot be undone. Its pictures stay in your Media Library.`)) return
     try {
       const { error } = await supabase.from('experiences').delete().eq('id', id)
       if (error) throw error
@@ -650,6 +656,7 @@ export default function DashboardPage() {
   }
 
   async function deleteStory(id: string) {
+    if (!window.confirm(`Delete the story "${stories.find(x => x.id === id)?.title || 'Untitled'}"? This cannot be undone. Its pictures stay in your Media Library.`)) return
     try {
       const { error } = await supabase.from('stories').delete().eq('id', id)
       if (error) throw error
@@ -719,6 +726,7 @@ export default function DashboardPage() {
   }
 
   async function deleteSeries(id: string) {
+    if (!window.confirm(`Delete the series "${storySeries.find(x => x.id === id)?.title || 'Untitled'}"? This cannot be undone. Its episodes are kept and become separate articles.`)) return
     try {
       const { error } = await supabase.from('story_series').delete().eq('id', id)
       if (error) throw error
@@ -776,6 +784,7 @@ export default function DashboardPage() {
   }
 
   async function deleteSocialLink(id: string) {
+    if (!window.confirm(`Delete the ${socialLinks.find(x => x.id === id)?.platform_name || ''} link?`)) return
     try {
       const { error } = await supabase.from('social_links').delete().eq('id', id)
       if (error) throw error
@@ -815,6 +824,7 @@ export default function DashboardPage() {
   }
 
   async function deleteMedia(id: string, url: string) {
+    if (!window.confirm('Delete this file for good? It disappears from every page that shows it.')) return
     try {
       const path = url.split('/storage/v1/object/public/portfolio-media/')[1]
       if (path) await supabase.storage.from('portfolio-media').remove([path])
@@ -827,6 +837,7 @@ export default function DashboardPage() {
   }
 
   async function deleteEntityMedia(id: string, url: string) {
+    if (!window.confirm('Delete this picture for good? It disappears from every page that shows it.')) return
     try {
       const path = url?.split('/storage/v1/object/public/portfolio-media/')[1]
       if (path) await supabase.storage.from('portfolio-media').remove([path])

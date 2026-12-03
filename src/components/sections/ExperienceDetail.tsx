@@ -27,7 +27,7 @@ interface MediaItem {
 
 function formatDate(d: string | null | undefined) {
   if (!d) return ''
-  return new Date(d).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+  return new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' })
 }
 
 export default function ExperienceDetail({

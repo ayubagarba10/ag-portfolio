@@ -42,7 +42,7 @@ export default function EpisodeDetail({
     })
   }
 
-  const date = new Date(episode.created_at).toLocaleDateString('en-US', {
+  const date = new Date(episode.created_at).toLocaleDateString('en-US', { timeZone: 'UTC',
     month: 'long',
     day: 'numeric',
     year: 'numeric',

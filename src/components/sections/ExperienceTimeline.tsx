@@ -14,7 +14,7 @@ interface Experience {
 
 function formatDate(d: string | null | undefined) {
   if (!d) return ''
-  return new Date(d).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+  return new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', year: 'numeric' })
 }
 
 export default function ExperienceTimeline({ experiences }: { experiences: Experience[] }) {

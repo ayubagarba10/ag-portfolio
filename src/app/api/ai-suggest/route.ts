@@ -1,8 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { suggestImprovedContent, generatePreviewText, optimizeTitle } from '@/lib/anthropic'
+import { getSignedInSiteOwner } from '@/lib/site-owner'
+import { withinLimit } from '@/lib/rate-limit'
 
 export async function POST(request: NextRequest) {
   try {
+    const owner = await getSignedInSiteOwner()
+    if (!owner) return NextResponse.json({ error: 'Please sign in to use AI suggestions.' }, { status: 401 })
+    if (!(await withinLimit(`ai-suggest:${owner.id}`, 50, 24 * 60 * 60))) {
+      return NextResponse.json({ error: 'Daily suggestion limit reached. Please try again later.' }, { status: 429 })
+    }
+
     const { original, context, suggestion_type } = await request.json()
     if (!original || typeof original !== 'string') {
       return NextResponse.json({ error: 'Missing original text' }, { status: 400 })
