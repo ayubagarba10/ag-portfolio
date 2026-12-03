@@ -4,17 +4,23 @@ import { useState, useEffect, useCallback } from 'react'
 import WelcomeAnimation from '@/components/landing/WelcomeAnimation'
 import CinematicHero from '@/components/landing/CinematicHero'
 import OrbitNav from '@/components/landing/OrbitNav'
-import MobileLandingGrid from '@/components/landing/MobileLandingGrid'
+import LightRibbons from '@/components/landing/LightRibbons'
+import TopNav from '@/components/ui/TopNav'
+import BottomNav from '@/components/ui/BottomNav'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Settings } from 'lucide-react'
+import { Settings, Rocket, ChevronRight, Mail, Zap, CodeXml, ChartColumn, Trophy, Briefcase, Heart } from 'lucide-react'
+import { landing } from '@/lib/landing-content'
 
 interface OwnerProfile {
   name: string
   headline: string
   profile_image_url: string
   use_image_on_landing?: boolean
+  project_count: number | null
 }
+
+const focusIcons = [Zap, CodeXml, ChartColumn]
 
 export default function HomePage() {
   const [welcomed, setWelcomed] = useState(false)
@@ -35,91 +41,115 @@ export default function HomePage() {
 
   const handleWelcomeDone = useCallback(() => setWelcomed(true), [])
 
+  const [firstName, ...otherNames] = (profile?.name || '').split(' ')
+  // The headline is written "Role | Tagline" in the dashboard; each part gets its own line.
+  const [role = '', ...rest] = (profile?.headline || '').split('|').map(part => part.trim())
+  const tagline = rest.join(' | ')
+  const [roleStart, ...roleRest] = role.split(' ')
+
+  const stats = [
+    ...(profile?.project_count ? [{ icon: Trophy, value: `${profile.project_count}+`, label: landing.projectsLabel }] : []),
+    { icon: Briefcase, ...landing.years },
+    { icon: Heart, ...landing.passion },
+  ]
+
   return (
-    <main className="relative w-screen min-h-screen md:h-screen overflow-x-hidden bg-slate-950">
-      {/* z-0: Background radial gradient */}
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,_rgba(30,41,59,0.8)_0%,_rgba(2,6,23,1)_70%)]" />
+    <main className="relative min-h-screen overflow-x-hidden bg-[var(--color-bg)]">
+      <LightRibbons />
 
-      {/* z-0: Subtle grid */}
-      <div
-        className="absolute inset-0 z-0 opacity-[0.025]"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-        }}
-      />
-
-      {/* z-[100]: Welcome doors animation */}
       <WelcomeAnimation onComplete={handleWelcomeDone} />
 
-      {/* z-10: Main content */}
-      <div className="relative z-10 w-full h-full flex items-center justify-center">
-
-        {/* DESKTOP: orbit layout — hidden on mobile */}
-        <div className="hidden md:block relative w-[256px] h-[320px] overflow-visible">
-          {/* z-[20]: Photo card */}
-          <div className="relative z-[20] w-full h-full">
-            <CinematicHero
-              profileImageUrl={profile?.profile_image_url || ''}
-              name={profile?.name || ''}
-              headline={profile?.headline || ''}
-              visible={welcomed}
-              useImageOnLanding={profile?.use_image_on_landing !== false}
-            />
-          </div>
-          {/* z-[30]: Orbit icons — must be ABOVE card so tooltips aren't clipped */}
-          <div className="absolute inset-0 z-[30]">
-            <OrbitNav visible={welcomed} />
-          </div>
-        </div>
-
-        {/* MOBILE: stacked layout — hidden on md+ */}
-        <div className="flex md:hidden flex-col items-center gap-6 w-full pt-16 pb-28 min-h-screen">
-          {/* Profile card — 70vw wide with 4:5 aspect ratio */}
-          <div className="relative w-[70vw] max-w-[220px] aspect-[4/5]">
-            <div className="relative z-[20] w-full h-full">
-              <CinematicHero
-                profileImageUrl={profile?.profile_image_url || ''}
-                name={profile?.name || ''}
-                headline={profile?.headline || ''}
-                visible={welcomed}
-                useImageOnLanding={profile?.use_image_on_landing !== false}
-              />
-            </div>
-          </div>
-          {/* Section cards grid */}
-          <MobileLandingGrid visible={welcomed} />
-        </div>
-
-      </div>
-
-      {/* z-20: Owner login link — subtle top-right */}
-      <motion.div
-        className="absolute top-4 right-5 z-20"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: welcomed ? 1 : 0 }}
-        transition={{ delay: 1.5, duration: 0.6 }}
-      >
-        <Link
-          href="/login"
-          className="flex items-center gap-1.5 text-white/20 hover:text-white/50 transition-colors text-xs tracking-wide group"
-        >
+      <TopNav>
+        <Link href="/login" className="flex items-center gap-1.5 text-xs text-white/35 hover:text-white/70 transition-colors group">
           <Settings className="w-3.5 h-3.5 group-hover:rotate-45 transition-transform duration-300" />
-          <span>Owner</span>
+          Owner
         </Link>
+      </TopNav>
+
+      <motion.div
+        className="relative z-10 min-h-screen flex flex-col justify-center pt-20 pb-24 md:pb-6 px-5 md:px-12"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: welcomed ? 1 : 0, y: welcomed ? 0 : 20 }}
+        transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+      >
+        <div className="hero-grid w-full max-w-[1280px] mx-auto">
+          <div className="hero-intro">
+            <span className="hero-badge">
+              <span className="w-2.5 h-2.5 rounded-full bg-brand shadow-[0_0_10px_#B8E600]" />
+              {landing.badge}
+            </span>
+
+            <h1 className="hero-name">
+              {firstName} <span className="text-brand">{otherNames.join(' ')}</span>
+            </h1>
+
+            {role && (
+              <p className="hero-role">
+                <span className="text-brand font-bold">{roleStart}</span> {roleRest.join(' ')}
+              </p>
+            )}
+            <span aria-hidden className="hero-rule" />
+
+            {tagline && <p className="hero-tagline">{tagline}</p>}
+
+            <ul className="hero-focus">
+              {landing.focusAreas.map((area, i) => {
+                const Icon = focusIcons[i % focusIcons.length]
+                return (
+                  <li key={area}>
+                    <Icon className="w-4 h-4 text-brand" strokeWidth={2.4} />
+                    {area}
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+
+          <div className="hero-orbit">
+            <div className="orbit-box">
+              <div className="absolute inset-[21%]">
+                <CinematicHero
+                  profileImageUrl={profile?.profile_image_url || ''}
+                  name={profile?.name || ''}
+                  useImageOnLanding={profile?.use_image_on_landing !== false}
+                  zoom={landing.photoZoom}
+                />
+              </div>
+              <OrbitNav />
+            </div>
+            <p className="mt-1 text-xs tracking-[0.2em] uppercase text-[var(--color-text-secondary)]">
+              <span className="hidden lg:inline">Explore · Click any icon</span>
+              <span className="lg:hidden">Tap any section</span>
+            </p>
+          </div>
+
+          <ul className="hero-stats">
+            {stats.map(({ icon: Icon, value, label }) => (
+              <li key={label}>
+                <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-brand flex-shrink-0" />
+                <span>
+                  <strong>{value}</strong>
+                  <small>{label}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="hero-actions">
+            <Link href="/projects" className="btn-primary btn-pill">
+              <Rocket className="w-4 h-4" />
+              {landing.primaryButton}
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+            <Link href="/connect" className="btn-secondary btn-pill">
+              <Mail className="w-4 h-4" />
+              {landing.secondaryButton}
+            </Link>
+          </div>
+        </div>
       </motion.div>
 
-      {/* z-10: Bottom hint */}
-      <motion.p
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-[10px] text-white/20 tracking-[0.25em] uppercase whitespace-nowrap"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: welcomed ? 1 : 0 }}
-        transition={{ delay: 2, duration: 0.8 }}
-      >
-        <span className="hidden md:inline">Explore · Click any icon</span>
-        <span className="md:hidden">Tap any section</span>
-      </motion.p>
+      <BottomNav />
     </main>
   )
 }

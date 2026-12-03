@@ -43,7 +43,7 @@ export default function MarkdownRenderer({ content, className = '' }: MarkdownRe
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-amber-400 hover:text-amber-300 underline underline-offset-2 transition-colors"
+              className="text-brand hover:text-brand-soft underline underline-offset-2 transition-colors"
             >
               {children}
             </a>
@@ -58,7 +58,7 @@ export default function MarkdownRenderer({ content, className = '' }: MarkdownRe
             <li className="text-white/70 leading-relaxed">{children}</li>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="border-l-2 border-amber-400/50 pl-4 my-4 text-white/50 italic">
+            <blockquote className="border-l-2 border-brand/50 pl-4 my-4 text-white/50 italic">
               {children}
             </blockquote>
           ),
@@ -69,7 +69,7 @@ export default function MarkdownRenderer({ content, className = '' }: MarkdownRe
                 <code className={cls}>{children}</code>
               </pre>
             ) : (
-              <code className="bg-white/[0.06] px-1.5 py-0.5 rounded text-sm text-amber-300/80" {...props}>
+              <code className="bg-white/[0.06] px-1.5 py-0.5 rounded text-sm text-brand-soft/80" {...props}>
                 {children}
               </code>
             )

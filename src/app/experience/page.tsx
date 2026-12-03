@@ -1,10 +1,8 @@
-import { createServiceClient } from '@/lib/supabase/service'
+import { getOwner, getExperiences, recordVisit } from '@/lib/page-data'
 import PageShell from '@/components/ui/PageShell'
 import ExperienceCard from '@/components/sections/ExperienceCard'
 import MediaGallery from '@/components/ui/MediaGallery'
 import type { Metadata } from 'next'
-
-export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Experience — AG Portfolio',
@@ -12,52 +10,16 @@ export const metadata: Metadata = {
 }
 
 export default async function ExperiencePage() {
-  const supabase = createServiceClient()
-
-  const { data: owner } = await supabase
-    .from('owner_profiles')
-    .select('id')
-    .neq('name', '')
-    .order('last_updated_at', { ascending: false })
-    .limit(1)
-    .single()
-
-  const { data: experiences } = owner
-    ? await supabase
-        .from('experiences')
-        .select('*')
-        .eq('owner_id', owner.id)
-        .order('start_date', { ascending: false })
-    : { data: [] }
-
-  const expIds = experiences?.map(e => e.id) || []
-  const { data: expMedia } = expIds.length > 0
-    ? await supabase
-        .from('media')
-        .select('url, alt_text, media_type, source_type, external_url, associated_entity_id')
-        .eq('associated_entity_type', 'experience')
-        .in('associated_entity_id', expIds)
-        .order('sort_order', { ascending: true })
-    : { data: [] }
-
-  const experiencesWithMedia = experiences?.map(e => ({
-    ...e,
-    media: expMedia?.filter(m => m.associated_entity_id === e.id) || [],
-  })) || []
-
-  // Collect all experience images for the right-column gallery
-  const allGalleryMedia = expMedia || []
-
-  if (owner) {
-    supabase.from('page_visits').insert({ page_name: 'experience', owner_id: owner.id }).then(() => {})
-  }
+  const owner = await getOwner()
+  const { experiences: experiencesWithMedia, media: allGalleryMedia } = owner
+    ? await getExperiences(owner.id)
+    : { experiences: [], media: [] }
+  if (owner) recordVisit('experience', owner.id)
 
   return (
     <PageShell
       title="Experience"
       subtitle="My professional journey and career milestones."
-      accentColor="violet-400"
-      bgGradient="bg-gradient-to-br from-violet-950/20 via-slate-950 to-slate-950"
     >
       {experiencesWithMedia.length > 0 ? (
         <div className={`grid gap-10 ${allGalleryMedia.length > 0 ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1 max-w-3xl'}`}>

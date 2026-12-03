@@ -1,10 +1,8 @@
-import { createServiceClient } from '@/lib/supabase/service'
+import { getOwner, getSocialLinks, recordVisit } from '@/lib/page-data'
 import PageShell from '@/components/ui/PageShell'
-import Image from 'next/image'
+import SmartImage from '@/components/ui/SmartImage'
 import MarkdownRenderer from '@/components/ui/MarkdownRenderer'
 import type { Metadata } from 'next'
-
-export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'About — AG Portfolio',
@@ -12,87 +10,68 @@ export const metadata: Metadata = {
 }
 
 export default async function AboutPage() {
-  const supabase = createServiceClient()
-
-  const { data: owner } = await supabase
-    .from('owner_profiles')
-    .select('*')
-    .neq('name', '')
-    .order('last_updated_at', { ascending: false })
-    .limit(1)
-    .single()
-
-  const { data: socialLinks } = owner
-    ? await supabase
-        .from('social_links')
-        .select('*')
-        .eq('owner_id', owner.id)
-        .order('sort_order', { ascending: true })
-    : { data: [] }
-
-  if (owner) {
-    supabase.from('page_visits').insert({ page_name: 'about', owner_id: owner.id }).then(() => {})
-  }
+  const owner = await getOwner()
+  const socialLinks = owner ? await getSocialLinks(owner.id) : []
+  if (owner) recordVisit('about', owner.id)
 
   return (
     <PageShell
       title="About"
       subtitle="Who I am beyond the resume."
-      accentColor="emerald-400"
-      bgGradient="bg-gradient-to-br from-emerald-950/20 via-slate-950 to-slate-950"
     >
-      <div className="max-w-3xl">
-        <div className="flex flex-col md:flex-row gap-10 items-start">
-          {/* Photo */}
-          {owner?.profile_image_url && (
-            <div className="flex-shrink-0">
-              <div className="w-40 h-52 md:w-52 md:h-64 rounded-2xl overflow-hidden ring-1 ring-white/10">
-                <Image
-                  src={owner.profile_image_url}
-                  alt={owner.name || 'Profile'}
-                  width={208}
-                  height={256}
-                  className="object-cover object-top w-full h-full"
-                />
-              </div>
+      <div className={`grid gap-10 lg:gap-16 items-start ${owner?.profile_image_url ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]' : ''}`}>
+        {/* Photo: first on a phone, on the right on a wide screen. The picture is square with the
+            person in the middle, so a frame no wider than it is tall always shows them head to foot. */}
+        {owner?.profile_image_url && (
+          <div className="relative w-full max-w-md mx-auto lg:max-w-none lg:order-2 lg:sticky lg:top-24">
+            <div aria-hidden className="absolute -inset-4 rounded-[2.5rem] bg-brand/25 blur-3xl opacity-60" />
+            <div className="relative aspect-[4/5] lg:aspect-auto lg:h-[clamp(30rem,calc(100vh_-_13rem),54rem)] rounded-3xl overflow-hidden border border-brand/30 shadow-[0_0_50px_rgba(184,230,0,0.18)]">
+              <SmartImage
+                src={owner.profile_image_url}
+                alt={owner.name || 'Profile'}
+                sizes="(max-width: 1023px) 100vw, 860px"
+                className="object-cover object-top"
+                eager
+              />
+              <div aria-hidden className="absolute inset-0 rounded-3xl shadow-[inset_0_0_60px_rgba(10,11,10,0.45)]" />
+            </div>
+          </div>
+        )}
+
+        {/* Name and story */}
+        <div className="lg:self-center max-w-3xl">
+          <h2 className="text-4xl md:text-6xl leading-tight text-white mb-3">{owner?.name || ''}</h2>
+          {owner?.headline && (
+            <p className="text-lg md:text-2xl leading-snug mb-8" style={{ color: '#B8E600' }}>{owner.headline}</p>
+          )}
+          {owner?.bio ? (
+            <MarkdownRenderer content={owner.bio} className="[&_p]:text-lg md:[&_p]:text-xl" />
+          ) : (
+            <p className="text-white/20 text-sm italic">Bio coming soon.</p>
+          )}
+
+          {owner?.personal_story && (
+            <div className="mt-6 pt-6 border-t border-white/[0.06]">
+              <MarkdownRenderer content={owner.personal_story} className="md:[&_p]:text-lg" />
             </div>
           )}
 
-          {/* Bio */}
-          <div className="flex-1">
-            <h2 className="text-2xl font-semibold text-white mb-1">{owner?.name || ''}</h2>
-            {owner?.headline && (
-              <p className="text-emerald-400 text-sm mb-5">{owner.headline}</p>
-            )}
-            {owner?.bio ? (
-              <MarkdownRenderer content={owner.bio} className="text-sm md:text-base" />
-            ) : (
-              <p className="text-white/20 text-sm italic">Bio coming soon.</p>
-            )}
-
-            {owner?.personal_story && (
-              <div className="mt-6 pt-6 border-t border-white/[0.06]">
-                <MarkdownRenderer content={owner.personal_story} className="text-sm md:text-base" />
-              </div>
-            )}
-
-            {/* Social links */}
-            {socialLinks && socialLinks.length > 0 && (
-              <div className="mt-6 flex flex-wrap gap-3">
-                {socialLinks.map((link) => (
-                  <a
-                    key={link.id}
-                    href={/^https?:\/\//i.test(link.url) ? link.url : 'https://' + link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-full bg-white/[0.05] border border-white/10 text-xs text-white/60 hover:text-white hover:border-white/30 transition-all"
-                  >
-                    {link.platform_name}
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
+          {/* Social links */}
+          {socialLinks && socialLinks.length > 0 && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {socialLinks.map((link) => (
+                <a
+                  key={link.id}
+                  href={/^https?:\/\//i.test(link.url) ? link.url : 'https://' + link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3 rounded-full bg-white/[0.05] border border-white/15 text-sm text-white/70 hover:text-white hover:border-brand/50 transition-all"
+                >
+                  {link.platform_name}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </PageShell>

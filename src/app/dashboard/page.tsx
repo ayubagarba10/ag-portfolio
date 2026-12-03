@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { slugify } from '@/lib/utils'
 import Image from 'next/image'
+import SmartImage from '@/components/ui/SmartImage'
 import { ensureOwnerProfile } from './actions'
 import MediaInputPanel from '@/components/ui/MediaInputPanel'
 import AIEnhanceButton from '@/components/ui/AIEnhanceButton'
@@ -1536,7 +1537,7 @@ export default function DashboardPage() {
                         {m.media_type === 'video' ? (
                           <video src={m.url} className="w-full h-full object-cover" muted playsInline />
                         ) : (
-                          <Image src={m.url} alt={m.alt_text || 'Media'} fill className="object-cover" />
+                          <SmartImage src={m.url} alt={m.alt_text || 'Media'} sizes="240px" className="object-cover" />
                         )}
                         <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2 p-2">
                           {m.alt_text && <p className="text-white/70 text-xs text-center line-clamp-2">{m.alt_text}</p>}

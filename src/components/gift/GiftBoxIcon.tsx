@@ -7,7 +7,7 @@ export default function GiftBoxIcon({ onClick }: { onClick: () => void }) {
   return (
     <motion.button
       onClick={onClick}
-      className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-orange-500/30 cursor-pointer"
+      className="fixed bottom-[72px] right-4 md:bottom-6 md:right-6 z-40 w-14 h-14 rounded-full bg-[var(--color-surface)] border border-brand/50 flex items-center justify-center shadow-lg shadow-brand/20 cursor-pointer"
       whileHover={{ scale: 1.12 }}
       whileTap={{ scale: 0.92 }}
       initial={{ opacity: 0, scale: 0, y: 20 }}
@@ -17,11 +17,11 @@ export default function GiftBoxIcon({ onClick }: { onClick: () => void }) {
     >
       {/* Pulse ring */}
       <motion.div
-        className="absolute inset-0 rounded-full bg-amber-400"
+        className="absolute inset-0 rounded-full bg-brand/40"
         animate={{ scale: [1, 1.6, 1], opacity: [0.5, 0, 0.5] }}
         transition={{ duration: 2.5, repeat: Infinity }}
       />
-      <Gift className="w-6 h-6 text-white relative z-10" strokeWidth={1.5} />
+      <Gift className="w-6 h-6 text-brand relative z-10" strokeWidth={1.5} />
     </motion.button>
   )
 }

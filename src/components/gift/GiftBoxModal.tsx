@@ -82,7 +82,7 @@ export default function GiftBoxModal({ open, onClose, profileImageUrl, ownerName
 
           {/* Modal */}
           <motion.div
-            className="relative w-full max-w-sm bg-gradient-to-b from-slate-900 to-slate-800 rounded-3xl p-8 flex flex-col max-h-[80vh] overflow-hidden border border-white/10 shadow-2xl"
+            className="relative w-full max-w-sm bg-gradient-to-b from-[var(--color-surface)] to-[var(--color-secondary)] rounded-3xl p-8 flex flex-col max-h-[80vh] overflow-hidden border border-white/10 shadow-2xl"
             initial={{ scale: 0.5, y: 60, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.8, y: 30, opacity: 0 }}
@@ -112,7 +112,7 @@ export default function GiftBoxModal({ open, onClose, profileImageUrl, ownerName
               transition={{ delay: 0.2, duration: 0.5 }}
             >
               <motion.div
-                className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-orange-500/40"
+                className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand to-brand-soft flex items-center justify-center shadow-lg shadow-brand/30"
                 animate={{
                   boxShadow: ['0 0 20px rgba(251,191,36,0.4)', '0 0 40px rgba(251,191,36,0.7)', '0 0 20px rgba(251,191,36,0.4)'],
                 }}
@@ -135,7 +135,7 @@ export default function GiftBoxModal({ open, onClose, profileImageUrl, ownerName
                   {/* Owner photo */}
                   {profileImageUrl && (
                     <motion.div
-                      className="w-16 h-16 rounded-full overflow-hidden mx-auto mb-4 ring-2 ring-amber-400/50"
+                      className="w-16 h-16 rounded-full overflow-hidden mx-auto mb-4 ring-2 ring-brand/50"
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
@@ -150,7 +150,7 @@ export default function GiftBoxModal({ open, onClose, profileImageUrl, ownerName
                     </motion.div>
                   )}
 
-                  <p className="text-xs font-medium text-amber-400 tracking-widest uppercase mb-3">
+                  <p className="text-xs font-medium text-brand tracking-widest uppercase mb-3">
                     A gift from {ownerName || 'me'} to you
                   </p>
 

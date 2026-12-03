@@ -22,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-slate-950 text-white font-sans">
+      <body className="min-h-full flex flex-col font-sans" style={{ background: 'var(--color-bg)', color: 'var(--color-text-primary)' }}>
         {children}
         <GiftBoxWrapper />
         <AuthIndicator />

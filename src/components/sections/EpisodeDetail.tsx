@@ -50,7 +50,7 @@ export default function EpisodeDetail({
   const episodeLabel = episode.episode_label || (episode.episode_number != null ? `Episode ${episode.episode_number}` : null)
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8">
+    <div className={`mx-auto px-4 py-8 ${media.length > 0 ? 'max-w-6xl' : 'max-w-3xl'}`}>
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-white/40 mb-8">
         <Link href="/stories" className="hover:text-white/70 transition-colors">Stories</Link>
@@ -64,12 +64,12 @@ export default function EpisodeDetail({
         )}
       </div>
 
-      <div className={`grid gap-10 ${media.length > 0 ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1 max-w-2xl'}`}>
+      <div className={`grid gap-10 ${media.length > 0 ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1'}`}>
         {/* Left — content */}
         <div className="space-y-6">
           <div>
             {episodeLabel && (
-              <p className="text-xs font-medium text-amber-400 uppercase tracking-wider mb-2">
+              <p className="text-xs font-medium text-brand uppercase tracking-wider mb-2">
                 {episodeLabel}
               </p>
             )}
@@ -94,7 +94,7 @@ export default function EpisodeDetail({
               onClick={copyLink}
               className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white/60 transition-colors"
             >
-              {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Link2 className="w-4 h-4" />}
+              {copied ? <Check className="w-4 h-4 text-brand" /> : <Link2 className="w-4 h-4" />}
               {copied ? 'Copied!' : 'Share'}
             </button>
           </div>

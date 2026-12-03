@@ -1,11 +1,10 @@
-import { createServiceClient } from '@/lib/supabase/service'
+import { getOwner, getSocialLinks, recordVisit } from '@/lib/page-data'
 import PageShell from '@/components/ui/PageShell'
 import { ExternalLink } from 'lucide-react'
+import SmartImage from '@/components/ui/SmartImage'
 import ContactForm from '@/components/sections/ContactForm'
 import ConnectSocialLinks from '@/components/sections/ConnectSocialLinks'
 import type { Metadata } from 'next'
-
-export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Connect — AG Portfolio',
@@ -13,27 +12,9 @@ export const metadata: Metadata = {
 }
 
 export default async function ConnectPage() {
-  const supabase = createServiceClient()
-
-  const { data: owner } = await supabase
-    .from('owner_profiles')
-    .select('*')
-    .neq('name', '')
-    .order('last_updated_at', { ascending: false })
-    .limit(1)
-    .single()
-
-  const { data: socialLinks } = owner
-    ? await supabase
-        .from('social_links')
-        .select('*')
-        .eq('owner_id', owner.id)
-        .order('sort_order', { ascending: true })
-    : { data: [] }
-
-  if (owner) {
-    supabase.from('page_visits').insert({ page_name: 'connect', owner_id: owner.id }).then(() => {})
-  }
+  const owner = await getOwner()
+  const socialLinks = owner ? await getSocialLinks(owner.id) : []
+  if (owner) recordVisit('connect', owner.id)
 
   const profileImage = owner?.profile_image_url || ''
 
@@ -41,8 +22,6 @@ export default async function ConnectPage() {
     <PageShell
       title="Connect"
       subtitle="Let's talk — find me where it matters."
-      accentColor="rose-400"
-      bgGradient="bg-gradient-to-br from-rose-950/20 via-slate-950 to-slate-950"
     >
       <div className={`grid gap-10 ${profileImage ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1 max-w-2xl'}`}>
         {/* Left — social links + contact form */}
@@ -75,13 +54,14 @@ export default async function ConnectPage() {
         {profileImage && (
           <div className="lg:sticky lg:top-6 lg:self-start">
             <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/[0.07]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <SmartImage
                 src={profileImage}
                 alt={owner?.name || 'Profile'}
-                className="w-full h-full object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+                eager
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
               {owner?.name && (
                 <div className="absolute bottom-4 left-4">
                   <p className="text-white font-semibold text-lg">{owner.name}</p>

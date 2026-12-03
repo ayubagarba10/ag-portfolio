@@ -1,66 +1,52 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import Link from 'next/link'
-import { ArrowLeft, Home } from 'lucide-react'
+import TopNav from '@/components/ui/TopNav'
 import BottomNav from '@/components/ui/BottomNav'
+import LightRibbons from '@/components/landing/LightRibbons'
 
 interface PageShellProps {
   children: React.ReactNode
   title: string
   subtitle?: string
-  accentColor: string
-  bgGradient: string
+  centered?: string // a width such as "max-w-6xl": puts the heading and content in the middle
 }
 
-export default function PageShell({ children, title, subtitle, accentColor, bgGradient }: PageShellProps) {
+export default function PageShell({ children, title, subtitle, centered }: PageShellProps) {
+  const column = centered ? `mx-auto w-full ${centered}` : ''
   return (
-    <div className={`min-h-screen bg-slate-950 ${bgGradient} relative`}>
-      {/* Background radial */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(30,41,59,0.6)_0%,_transparent_70%)]" />
+    <div className="min-h-screen relative" style={{ background: 'var(--color-bg)' }}>
+      {/* Stays put while the page scrolls. Fainter than on the home page, since text sits over it. */}
+      <div className="fixed inset-0 pointer-events-none opacity-60">
+        <LightRibbons />
+      </div>
 
-      {/* Nav */}
-      <nav className="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-sm flex items-center justify-between px-6 py-5 md:px-12">
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-white/50 hover:text-white/90 transition-colors text-sm"
-        >
-          <Home className="w-4 h-4" />
-          <span>Home</span>
-        </Link>
-        <div className="hidden md:flex gap-4 text-sm text-white/40">
-          <Link href="/projects" className="hover:text-white/80 transition-colors">Projects</Link>
-          <Link href="/experience" className="hover:text-white/80 transition-colors">Experience</Link>
-          <Link href="/about" className="hover:text-white/80 transition-colors">About</Link>
-          <Link href="/stories" className="hover:text-white/80 transition-colors">Stories</Link>
-          <Link href="/connect" className="hover:text-white/80 transition-colors">Connect</Link>
-        </div>
-      </nav>
+      <TopNav />
 
       {/* Page header */}
-      <motion.header
-        className="relative z-10 px-6 md:px-12 pt-8 pb-10"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className={`inline-block text-xs font-semibold tracking-[0.2em] uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-${accentColor} mb-4`}>
-          {title}
+      <header className="relative z-10 px-6 md:px-12 pt-24 pb-8">
+        <div className={`${column} ${centered ? 'text-center' : ''}`}>
+          {title && (
+            <div
+              className="inline-block text-xs font-semibold tracking-[0.2em] uppercase px-3 py-1 rounded-full mb-4"
+              style={{
+                background: 'rgba(184,230,0,0.08)',
+                border: '1px solid rgba(184,230,0,0.2)',
+                color: '#B8E600',
+              }}
+            >
+              {title}
+            </div>
+          )}
+          {subtitle && (
+            <p className={`text-sm max-w-xl mt-1 ${centered ? 'mx-auto' : ''}`} style={{ color: '#A3A89E' }}>{subtitle}</p>
+          )}
         </div>
-        {subtitle && (
-          <p className="text-white/50 text-sm max-w-xl mt-1">{subtitle}</p>
-        )}
-      </motion.header>
+      </header>
 
       {/* Content */}
-      <motion.main
-        className="relative z-10 px-6 md:px-12 pb-20 md:pb-24"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.15 }}
-      >
-        {children}
-      </motion.main>
+      <main className="page-enter relative z-10 px-6 md:px-12 pb-20 md:pb-24">
+        <div className={column}>{children}</div>
+      </main>
       <BottomNav />
     </div>
   )

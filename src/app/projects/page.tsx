@@ -1,9 +1,7 @@
-import { createServiceClient } from '@/lib/supabase/service'
+import { getOwner, getProjects, recordVisit } from '@/lib/page-data'
 import PageShell from '@/components/ui/PageShell'
 import ProjectCard from '@/components/sections/ProjectCard'
 import type { Metadata } from 'next'
-
-export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Projects — AG Portfolio',
@@ -11,51 +9,14 @@ export const metadata: Metadata = {
 }
 
 export default async function ProjectsPage() {
-  const supabase = createServiceClient()
-
-  const { data: owner } = await supabase
-    .from('owner_profiles')
-    .select('id, name')
-    .neq('name', '')
-    .order('last_updated_at', { ascending: false })
-    .limit(1)
-    .single()
-
-  const { data: projects } = owner
-    ? await supabase
-        .from('projects')
-        .select('*')
-        .eq('owner_id', owner.id)
-        .order('sort_order', { ascending: true })
-    : { data: [] }
-
-  // Fetch media separately — no direct FK exists between projects and media
-  // (polymorphic association via associated_entity_type / associated_entity_id)
-  const projectIds = projects?.map(p => p.id) || []
-  const { data: projectMedia } = projectIds.length > 0
-    ? await supabase
-        .from('media')
-        .select('url, alt_text, associated_entity_id')
-        .eq('associated_entity_type', 'project')
-        .in('associated_entity_id', projectIds)
-    : { data: [] }
-
-  const projectsWithMedia = projects?.map(p => ({
-    ...p,
-    media: projectMedia?.filter(m => m.associated_entity_id === p.id) || [],
-  })) || []
-
-  // Track visit (fire-and-forget on server)
-  if (owner) {
-    supabase.from('page_visits').insert({ page_name: 'projects', owner_id: owner.id }).then(() => {})
-  }
+  const owner = await getOwner()
+  const projectsWithMedia = owner ? await getProjects(owner.id) : []
+  if (owner) recordVisit('projects', owner.id)
 
   return (
     <PageShell
       title="Projects"
       subtitle="Work I've built — apps, systems, and ideas brought to life."
-      accentColor="blue-400"
-      bgGradient="bg-gradient-to-br from-blue-950/20 via-slate-950 to-slate-950"
     >
       {projectsWithMedia.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

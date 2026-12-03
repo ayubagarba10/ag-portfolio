@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X, Expand } from 'lucide-react'
-import Image from 'next/image'
+import SmartImage from '@/components/ui/SmartImage'
 
 interface MediaItem {
   url: string
@@ -16,10 +16,6 @@ interface MediaItem {
 interface MediaGalleryProps {
   media: MediaItem[]
   speedSeconds?: number
-}
-
-function isSupabaseUrl(url: string) {
-  return url.includes('.supabase.co')
 }
 
 function isVideo(item: MediaItem) {
@@ -73,7 +69,7 @@ export default function MediaGallery({ media, speedSeconds = 5 }: MediaGalleryPr
   return (
     <>
       <div
-        className="relative w-full h-[300px] md:h-[400px] rounded-2xl overflow-hidden bg-slate-900 group"
+        className="relative w-full h-[300px] md:h-[400px] rounded-2xl overflow-hidden bg-[var(--color-surface)] group"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -111,27 +107,7 @@ export default function MediaGallery({ media, speedSeconds = 5 }: MediaGalleryPr
                   />
                 )
               }
-              if (isSupabaseUrl(mediaUrl)) {
-                return (
-                  <Image
-                    src={mediaUrl}
-                    alt={item.alt_text || ''}
-                    fill
-                    priority
-                    className="object-contain"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                )
-              }
-              return (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={mediaUrl}
-                  alt={item.alt_text || ''}
-                  loading="eager"
-                  className="w-full h-full object-contain"
-                />
-              )
+              return <SmartImage src={mediaUrl} alt={item.alt_text || ''} sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain" eager />
             })()}
           </motion.div>
         </AnimatePresence>
@@ -219,13 +195,7 @@ export default function MediaGallery({ media, speedSeconds = 5 }: MediaGalleryPr
                 if (isVideo(item)) {
                   return <video src={mediaUrl} controls autoPlay className="w-full h-full object-contain rounded-xl" />
                 }
-                if (isSupabaseUrl(mediaUrl)) {
-                  return <Image src={mediaUrl} alt={item.alt_text || ''} fill className="object-contain rounded-xl" />
-                }
-                return (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={mediaUrl} alt={item.alt_text || ''} className="w-full h-full object-contain rounded-xl" />
-                )
+                return <SmartImage src={mediaUrl} alt={item.alt_text || ''} sizes="(max-width: 1024px) 100vw, 1024px" className="object-contain rounded-xl" eager />
               })()}
             </motion.div>
           </motion.div>

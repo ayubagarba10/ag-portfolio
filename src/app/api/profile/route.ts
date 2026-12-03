@@ -1,14 +1,14 @@
 import { NextResponse } from 'next/server'
-import { createServiceClient } from '@/lib/supabase/service'
+import { getOwner, getProjectCount } from '@/lib/page-data'
 
 export async function GET() {
-  const supabase = createServiceClient()
-  const { data } = await supabase
-    .from('owner_profiles')
-    .select('name, headline, profile_image_url, use_image_on_landing')
-    .neq('name', '')
-    .order('last_updated_at', { ascending: false })
-    .limit(1)
-    .single()
-  return NextResponse.json(data ?? null)
+  const owner = await getOwner().catch(() => null)
+  if (!owner) return NextResponse.json(null)
+
+  // Counted the same way the Projects page lists them, so the two always agree.
+  const project_count = await getProjectCount(owner.id).catch(() => null)
+
+  // Only these fields leave the server.
+  const { name, headline, profile_image_url, use_image_on_landing } = owner
+  return NextResponse.json({ name, headline, profile_image_url, use_image_on_landing, project_count })
 }

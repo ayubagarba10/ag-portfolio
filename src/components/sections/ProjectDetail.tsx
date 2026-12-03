@@ -65,7 +65,7 @@ export default function ProjectDetail({
                 href={project.external_link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-medium px-4 py-2.5 rounded-xl bg-brand hover:bg-brand-soft text-background transition-colors"
               >
                 <ExternalLink className="w-4 h-4" /> Visit Project
               </a>
@@ -74,7 +74,7 @@ export default function ProjectDetail({
               onClick={copyLink}
               className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white/60 transition-colors"
             >
-              {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Link2 className="w-4 h-4" />}
+              {copied ? <Check className="w-4 h-4 text-brand" /> : <Link2 className="w-4 h-4" />}
               {copied ? 'Copied!' : 'Share this page'}
             </button>
           </div>

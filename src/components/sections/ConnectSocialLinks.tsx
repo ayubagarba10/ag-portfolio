@@ -90,7 +90,7 @@ function getPlatformColor(name: string): string {
   if (n.includes('tiktok')) return 'text-white'
   if (n.includes('discord')) return 'text-[#5865F2]'
   if (n.includes('whatsapp')) return 'text-[#25D366]'
-  return 'text-rose-400'
+  return 'text-brand'
 }
 
 function ensureAbsoluteUrl(url: string): string {
@@ -107,17 +107,17 @@ export default function ConnectSocialLinks({ links }: { links: SocialLink[] }) {
           href={ensureAbsoluteUrl(link.url)}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex items-center justify-between gap-4 bg-white/[0.03] border border-white/[0.07] rounded-2xl px-6 py-5 hover:border-rose-500/30 hover:bg-white/[0.06] transition-all duration-300"
+          className="group flex items-center justify-between gap-4 bg-white/[0.03] border border-white/[0.07] rounded-2xl px-6 py-5 hover:border-brand/30 hover:bg-white/[0.06] transition-all duration-300"
         >
           <div className="flex items-center gap-3">
             <span className={`${getPlatformColor(link.platform_name)} transition-colors group-hover:opacity-90`}>
               <PlatformIcon name={link.platform_name} />
             </span>
-            <span className="font-medium text-white group-hover:text-rose-300 transition-colors">
+            <span className="font-medium text-white group-hover:text-brand-soft transition-colors">
               {link.platform_name}
             </span>
           </div>
-          <ExternalLink className="w-4 h-4 text-white/30 group-hover:text-rose-400 transition-colors flex-shrink-0" />
+          <ExternalLink className="w-4 h-4 text-white/30 group-hover:text-brand transition-colors flex-shrink-0" />
         </a>
       ))}
     </div>

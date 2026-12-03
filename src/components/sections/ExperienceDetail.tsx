@@ -62,7 +62,7 @@ export default function ExperienceDetail({
         <div className="space-y-6">
           <div>
             <h1 className="text-3xl font-bold text-white leading-tight">{exp.role}</h1>
-            <p className="text-violet-400 text-lg mt-1">{exp.company}</p>
+            <p className="text-brand text-lg mt-1">{exp.company}</p>
             <p className="text-white/30 text-sm mt-2">
               {formatDate(exp.start_date)} — {exp.is_current ? 'Present' : formatDate(exp.end_date)}
             </p>
@@ -78,7 +78,7 @@ export default function ExperienceDetail({
             onClick={copyLink}
             className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white/60 transition-colors mt-4"
           >
-            {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Link2 className="w-4 h-4" />}
+            {copied ? <Check className="w-4 h-4 text-brand" /> : <Link2 className="w-4 h-4" />}
             {copied ? 'Link copied!' : 'Share this page'}
           </button>
         </div>

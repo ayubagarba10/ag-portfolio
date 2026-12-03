@@ -48,7 +48,7 @@ export default function AuthIndicator() {
     <AnimatePresence>
       {initials && (
         <motion.div
-          className="fixed top-4 right-4 z-40"
+          className="fixed top-3.5 right-4 z-[60]"
           initial={{ opacity: 0, scale: 0.7 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.7 }}
@@ -66,10 +66,10 @@ export default function AuthIndicator() {
               </span>
 
               {/* Green dot — logged in indicator */}
-              <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-slate-950" />
+              <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-background" />
 
               {/* Dashboard tooltip */}
-              <div className="absolute right-full mr-2 top-1/2 -translate-y-1/2 whitespace-nowrap bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white/70 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center gap-1.5">
+              <div className="absolute right-full mr-2 top-1/2 -translate-y-1/2 whitespace-nowrap bg-[var(--color-surface)] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white/70 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center gap-1.5">
                 <LayoutDashboard className="w-3 h-3" />
                 Dashboard
               </div>

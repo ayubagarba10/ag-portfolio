@@ -45,16 +45,16 @@ export default function StoriesClient({
   }
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-8">
       {/* Tab switcher — only show if both types exist */}
       {series.length > 0 && standalone.length > 0 && (
-        <div className="flex gap-1 p-0.5 rounded-xl bg-white/5 w-fit">
+        <div className="flex gap-1 p-0.5 rounded-xl bg-white/5 w-fit mx-auto">
           {(['series', 'articles'] as const).map(t => (
             <button
               key={t}
               onClick={() => setTab(t)}
               className={`px-4 py-2 text-sm font-medium rounded-lg transition-all capitalize ${
-                tab === t ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : 'text-white/40 hover:text-white/60'
+                tab === t ? 'bg-brand/20 text-brand-soft border border-brand/30' : 'text-white/40 hover:text-white/60'
               }`}
             >
               {t === 'series' ? 'Series & Episodes' : 'Articles'}
@@ -65,18 +65,22 @@ export default function StoriesClient({
 
       {/* Series tab */}
       {(tab === 'series' || standalone.length === 0) && series.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div className="flex flex-wrap justify-center gap-6">
           {series.map((s, i) => (
-            <StorySeriesCard key={s.id} series={s} index={i} />
+            <div key={s.id} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+              <StorySeriesCard series={s} index={i} />
+            </div>
           ))}
         </div>
       )}
 
       {/* Articles tab */}
       {(tab === 'articles' || series.length === 0) && standalone.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="flex flex-wrap justify-center gap-6">
           {standalone.map((story, i) => (
-            <StoryPost key={story.id} story={story} index={i} />
+            <div key={story.id} className="w-full sm:w-[calc(50%-0.75rem)]">
+              <StoryPost story={story} index={i} />
+            </div>
           ))}
         </div>
       )}
