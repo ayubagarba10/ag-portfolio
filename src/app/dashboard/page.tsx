@@ -48,15 +48,20 @@ function AISuggestButton({
     if (!text.trim()) return
     setLoading(true)
     setRefused('')
-    const res = await fetch('/api/ai-suggest', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ original: text, context }),
-    })
-    const data = await res.json()
-    setSuggestion(data.suggestion || '')
-    setRefused(data.error || '')
-    setLoading(false)
+    try {
+      const res = await fetch('/api/ai-suggest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ original: text, context }),
+      })
+      const data = await res.json()
+      setSuggestion(data.suggestion || '')
+      setRefused(data.error || '')
+    } catch {
+      setRefused('Could not reach the suggestion service. Please try again.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -428,8 +433,10 @@ export default function DashboardPage() {
   }
 
   function showError(msg: string) {
-    setErrorMsg(msg)
-    setTimeout(() => setErrorMsg(''), 4000)
+    // The database's own wording for a refused change means nothing to a reader, so say it plainly.
+    const refused = /row-level security|permission denied|not authorized|jwt|unauthorized/i.test(msg)
+    setErrorMsg(refused ? 'That change was not allowed. Please sign in again as the site owner and try once more.' : msg)
+    setTimeout(() => setErrorMsg(''), 6000)
   }
 
   async function saveProfile() {

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { suggestImprovedContent, generatePreviewText, optimizeTitle } from '@/lib/anthropic'
 import { getSignedInSiteOwner } from '@/lib/site-owner'
 import { withinLimit } from '@/lib/rate-limit'
+import { usesFormatting, withoutMarks } from '@/lib/plain-text'
 
 export async function POST(request: NextRequest) {
   try {
@@ -25,6 +26,11 @@ export async function POST(request: NextRequest) {
       suggestion = await optimizeTitle(original, ctx)
     } else {
       suggestion = await suggestImprovedContent(original, ctx)
+    }
+
+    // Titles and previews are always plain. Longer writing keeps its formatting only if the original used it.
+    if (suggestion_type === 'title' || suggestion_type === 'preview_text' || !usesFormatting(original)) {
+      suggestion = withoutMarks(suggestion)
     }
 
     return NextResponse.json({ suggestion })
