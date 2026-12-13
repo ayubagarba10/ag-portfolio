@@ -16,6 +16,7 @@ interface MediaItem {
 interface MediaGalleryProps {
   media: MediaItem[]
   speedSeconds?: number
+  label?: string // what the pictures show, used as their description when none was written
 }
 
 function isVideo(item: MediaItem) {
@@ -31,7 +32,7 @@ function getEmbedUrl(url: string): string | null {
   return null
 }
 
-export default function MediaGallery({ media, speedSeconds = 5 }: MediaGalleryProps) {
+export default function MediaGallery({ media, speedSeconds = 5, label = 'Project' }: MediaGalleryProps) {
   const [current, setCurrent] = useState(0)
   const [paused, setPaused] = useState(false)
   const [lightbox, setLightbox] = useState(false)
@@ -107,7 +108,7 @@ export default function MediaGallery({ media, speedSeconds = 5 }: MediaGalleryPr
                   />
                 )
               }
-              return <SmartImage src={mediaUrl} alt={item.alt_text || ''} sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain" eager />
+              return <SmartImage src={mediaUrl} alt={item.alt_text || `${label} — image ${current + 1} of ${total}`} sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain" eager />
             })()}
           </motion.div>
         </AnimatePresence>
@@ -195,7 +196,7 @@ export default function MediaGallery({ media, speedSeconds = 5 }: MediaGalleryPr
                 if (isVideo(item)) {
                   return <video src={mediaUrl} controls autoPlay className="w-full h-full object-contain rounded-xl" />
                 }
-                return <SmartImage src={mediaUrl} alt={item.alt_text || ''} sizes="(max-width: 1024px) 100vw, 1024px" className="object-contain rounded-xl" eager />
+                return <SmartImage src={mediaUrl} alt={item.alt_text || `${label} — image ${current + 1} of ${total}`} sizes="(max-width: 1024px) 100vw, 1024px" className="object-contain rounded-xl" eager />
               })()}
             </motion.div>
           </motion.div>

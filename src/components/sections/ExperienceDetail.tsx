@@ -85,7 +85,7 @@ export default function ExperienceDetail({
 
         {/* Right — gallery (sticky on desktop, stacked on mobile) */}
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <MediaGallery media={media} speedSeconds={exp.gallery_speed || 5} />
+          <MediaGallery media={media} speedSeconds={exp.gallery_speed || 5} label={`${exp.role} at ${exp.company}`.trim()} />
         </div>
       </div>
     </div>

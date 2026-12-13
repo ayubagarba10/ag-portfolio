@@ -1,5 +1,6 @@
 'use client'
 
+import { cleanTitle } from '@/lib/site'
 import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, Link2, Check } from 'lucide-react'
@@ -53,7 +54,7 @@ export default function EpisodeDetail({
     <div className={`mx-auto px-4 py-8 ${media.length > 0 ? 'max-w-6xl' : 'max-w-3xl'}`}>
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-white/40 mb-8">
-        <Link href="/stories" className="hover:text-white/70 transition-colors">Stories</Link>
+        <Link href="/stories" className="hover:text-white/70 transition-colors">Writing</Link>
         <span>/</span>
         <Link href={`/stories/${series.slug}`} className="hover:text-white/70 transition-colors">{series.title}</Link>
         {episodeLabel && (
@@ -73,7 +74,7 @@ export default function EpisodeDetail({
                 {episodeLabel}
               </p>
             )}
-            <h1 className="text-3xl font-bold text-white leading-tight">{episode.title}</h1>
+            <h1 className="text-3xl font-bold text-white leading-tight">{cleanTitle(episode.title)}</h1>
             <time className="text-white/30 text-sm mt-2 block">{date}</time>
           </div>
 
@@ -103,7 +104,7 @@ export default function EpisodeDetail({
         {/* Right — gallery (only if media exists) */}
         {media.length > 0 && (
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <MediaGallery media={media} speedSeconds={episode.gallery_speed_seconds || 5} />
+            <MediaGallery media={media} speedSeconds={episode.gallery_speed_seconds || 5} label={cleanTitle(episode.title)} />
           </div>
         )}
       </div>

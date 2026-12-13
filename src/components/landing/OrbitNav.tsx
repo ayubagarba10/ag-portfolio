@@ -9,7 +9,7 @@ import { Briefcase, Star, User, BookOpen, Link as LinkIcon } from 'lucide-react'
 const sections = [
   { id: 'experience', label: 'Experience', icon: Star,      href: '/experience', angle: 0,   preview: 'My professional journey and career milestones.' },
   { id: 'about',      label: 'About',      icon: User,      href: '/about',      angle: 72,  preview: 'Who I am beyond the resume.' },
-  { id: 'stories',    label: 'Stories',    icon: BookOpen,  href: '/stories',    angle: 144, preview: 'Personal moments, reflections, and life beyond work.' },
+  { id: 'stories',    label: 'Writing',    icon: BookOpen,  href: '/stories',    angle: 144, preview: 'Notes on building with AI, learning, and life.' },
   { id: 'connect',    label: 'Connect',    icon: LinkIcon,  href: '/connect',    angle: 216, preview: "Let's talk — I'd love to hear from you." },
   { id: 'projects',   label: 'Projects',   icon: Briefcase, href: '/projects',   angle: 288, preview: "Work I've built — apps, systems, and ideas brought to life." },
 ]

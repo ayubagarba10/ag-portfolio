@@ -3,12 +3,13 @@ import PageShell from '@/components/ui/PageShell'
 import ExperienceDetail from '@/components/sections/ExperienceDetail'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { detailTitle, pageMeta } from '@/lib/site'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const data = (await getExperience(slug))?.item
-  if (!data) return { title: 'Experience — AG Portfolio' }
-  return { title: `${data.role} at ${data.company} — AG Portfolio` }
+  if (!data) return { title: 'Experience — Ayuba Garba' }
+  return pageMeta(detailTitle(`${data.role.trim()} at ${data.company.trim()}`), undefined, `/experience/${slug}`, 'article')
 }
 
 export default async function ExperienceDetailPage({ params }: { params: Promise<{ slug: string }> }) {

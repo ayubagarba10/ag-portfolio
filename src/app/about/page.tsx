@@ -3,11 +3,9 @@ import PageShell from '@/components/ui/PageShell'
 import SmartImage from '@/components/ui/SmartImage'
 import MarkdownRenderer from '@/components/ui/MarkdownRenderer'
 import type { Metadata } from 'next'
+import { site, pageMeta } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'About — AG Portfolio',
-  description: 'Who I am beyond the resume.',
-}
+export const metadata: Metadata = pageMeta(site.titles.about, site.descriptions.about, '/about')
 
 export default async function AboutPage() {
   const owner = await getOwner()
@@ -16,8 +14,8 @@ export default async function AboutPage() {
 
   return (
     <PageShell
-      title="About"
-      subtitle="Who I am beyond the resume."
+      title="About me"
+      subtitle="From operations to AI automation."
     >
       <div className={`grid gap-10 lg:gap-16 items-start ${owner?.profile_image_url ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]' : ''}`}>
         {/* Photo: first on a phone, on the right on a wide screen. The picture is square with the

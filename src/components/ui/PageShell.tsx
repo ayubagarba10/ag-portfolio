@@ -8,10 +8,12 @@ interface PageShellProps {
   children: React.ReactNode
   title: string
   subtitle?: string
+  loading?: boolean // a loading screen: the real page brings the one h1
   centered?: string // a width such as "max-w-6xl": puts the heading and content in the middle
 }
 
-export default function PageShell({ children, title, subtitle, centered }: PageShellProps) {
+export default function PageShell({ children, title, subtitle, centered, loading }: PageShellProps) {
+  const Heading = loading ? 'div' : 'h1'
   const column = centered ? `mx-auto w-full ${centered}` : ''
   return (
     <div className="min-h-screen relative" style={{ background: 'var(--color-bg)' }}>
@@ -26,8 +28,8 @@ export default function PageShell({ children, title, subtitle, centered }: PageS
       <header className="relative z-10 px-6 md:px-12 pt-24 pb-8">
         <div className={`${column} ${centered ? 'text-center' : ''}`}>
           {title && (
-            <div
-              className="inline-block text-xs font-semibold tracking-[0.2em] uppercase px-3 py-1 rounded-full mb-4"
+            <Heading
+              className="inline-block text-sm font-semibold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full mb-4"
               style={{
                 background: 'rgba(184,230,0,0.08)',
                 border: '1px solid rgba(184,230,0,0.2)',
@@ -35,16 +37,16 @@ export default function PageShell({ children, title, subtitle, centered }: PageS
               }}
             >
               {title}
-            </div>
+            </Heading>
           )}
           {subtitle && (
-            <p className={`text-sm max-w-xl mt-1 ${centered ? 'mx-auto' : ''}`} style={{ color: '#A3A89E' }}>{subtitle}</p>
+            <p className={`text-base max-w-xl mt-1 ${centered ? 'mx-auto' : ''}`} style={{ color: '#A3A89E' }}>{subtitle}</p>
           )}
         </div>
       </header>
 
       {/* Content */}
-      <main className="page-enter relative z-10 px-6 md:px-12 pb-20 md:pb-24">
+      <main id="main-content" tabIndex={-1} className="page-enter relative z-10 px-6 md:px-12 pb-20 md:pb-24 outline-none">
         <div className={column}>{children}</div>
       </main>
       <BottomNav />

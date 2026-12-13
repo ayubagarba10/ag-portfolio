@@ -2,11 +2,9 @@ import { getOwner, getStories, recordVisit } from '@/lib/page-data'
 import PageShell from '@/components/ui/PageShell'
 import StoriesClient from './StoriesClient'
 import type { Metadata } from 'next'
+import { site, pageMeta } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'Stories — AG Portfolio',
-  description: 'Personal moments, reflections, and life beyond work.',
-}
+export const metadata: Metadata = pageMeta(site.titles.writing, site.descriptions.writing, '/stories')
 
 export default async function StoriesPage() {
   const owner = await getOwner()
@@ -15,8 +13,8 @@ export default async function StoriesPage() {
 
   return (
     <PageShell
-      title="Stories"
-      subtitle="Personal moments, reflections, and life beyond work."
+      title="Writing"
+      subtitle="Notes on building with AI, learning, and life."
       centered="max-w-6xl"
     >
       <StoriesClient series={series} standalone={standalone} />

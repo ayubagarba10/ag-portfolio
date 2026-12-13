@@ -2,11 +2,9 @@ import { getOwner, getProjects, recordVisit } from '@/lib/page-data'
 import PageShell from '@/components/ui/PageShell'
 import ProjectCard from '@/components/sections/ProjectCard'
 import type { Metadata } from 'next'
+import { site, pageMeta } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'Projects — AG Portfolio',
-  description: 'Work I\'ve built — apps, systems, and ideas brought to life.',
-}
+export const metadata: Metadata = pageMeta(site.titles.projects, site.descriptions.projects, '/projects')
 
 export default async function ProjectsPage() {
   const owner = await getOwner()
@@ -16,7 +14,7 @@ export default async function ProjectsPage() {
   return (
     <PageShell
       title="Projects"
-      subtitle="Work I've built — apps, systems, and ideas brought to life."
+      subtitle="AI products and automations I've designed, built and shipped."
     >
       {projectsWithMedia.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

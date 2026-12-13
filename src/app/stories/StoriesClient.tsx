@@ -39,7 +39,7 @@ export default function StoriesClient({
         <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4">
           <span className="text-2xl">📖</span>
         </div>
-        <p className="text-white/30 text-sm">Stories coming soon.</p>
+        <p className="text-white/30 text-sm">Writing coming soon.</p>
       </div>
     )
   }

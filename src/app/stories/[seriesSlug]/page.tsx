@@ -7,12 +7,13 @@ import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { detailTitle, cleanTitle, pageMeta } from '@/lib/site'
 
 export async function generateMetadata({ params }: { params: Promise<{ seriesSlug: string }> }): Promise<Metadata> {
   const { seriesSlug } = await params
   const data = (await getSeries(seriesSlug))?.series
-  if (!data) return { title: 'Stories — AG Portfolio' }
-  return { title: `${data.title} — AG Portfolio` }
+  if (!data) return { title: 'Writing — Ayuba Garba' }
+  return pageMeta(detailTitle(cleanTitle(data.title)), undefined, `/stories/${seriesSlug}`, 'article')
 }
 
 export default async function SeriesPage({ params }: { params: Promise<{ seriesSlug: string }> }) {
@@ -41,7 +42,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ seriesS
               href="/stories"
               className="inline-flex items-center gap-1.5 text-sm text-white/40 hover:text-white/70 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" /> Back to Stories
+              <ArrowLeft className="w-4 h-4" /> Back to Writing
             </Link>
 
             {/* Series description rendered as Markdown */}
@@ -68,7 +69,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ seriesS
           {/* Right column — gallery (only if series has media) */}
           {hasGallery && (
             <div className="lg:sticky lg:top-24 lg:self-start">
-              <MediaGallery media={seriesMedia} speedSeconds={5} />
+              <MediaGallery media={seriesMedia} speedSeconds={5} label={series.title} />
             </div>
           )}
         </div>

@@ -3,6 +3,7 @@ import PageShell from '@/components/ui/PageShell'
 import StoryDetail from '@/components/sections/StoryDetail'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { detailTitle, cleanTitle, pageMeta } from '@/lib/site'
 
 export async function generateMetadata({
   params,
@@ -11,8 +12,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const data = (await getStory(slug))?.item
-  if (!data) return { title: 'Stories — AG Portfolio' }
-  return { title: `${data.title} — AG Portfolio` }
+  if (!data) return { title: 'Writing — Ayuba Garba' }
+  return pageMeta(detailTitle(cleanTitle(data.title)), undefined, `/stories/post/${slug}`, 'article')
 }
 
 export default async function StoryPostPage({

@@ -1,5 +1,6 @@
 'use client'
 
+import { cleanTitle } from '@/lib/site'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { plainText } from '@/lib/plain-text'
@@ -47,7 +48,7 @@ export default function StoryEpisodeCard({
 
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="font-semibold text-white text-sm leading-snug">{episode.title}</h3>
+            <h3 className="font-semibold text-white text-sm leading-snug">{cleanTitle(episode.title)}</h3>
             <time className="text-xs text-white/30 flex-shrink-0">{date}</time>
           </div>
           {preview && (

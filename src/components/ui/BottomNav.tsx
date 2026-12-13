@@ -9,7 +9,7 @@ const navItems = [
   { href: '/projects',   label: 'Projects',   Icon: Briefcase },
   { href: '/experience', label: 'Experience', Icon: Star      },
   { href: '/about',      label: 'About',      Icon: User      },
-  { href: '/stories',    label: 'Stories',    Icon: BookOpen  },
+  { href: '/stories',    label: 'Writing',    Icon: BookOpen  },
   { href: '/connect',    label: 'Connect',    Icon: LinkIcon  },
 ]
 

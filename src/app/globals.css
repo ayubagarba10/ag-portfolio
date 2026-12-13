@@ -205,3 +205,8 @@ html { scroll-behavior: smooth; }
   0%, 100% { box-shadow: 0 0 28px rgba(184,230,0,0.28); }
   50%      { box-shadow: 0 0 46px rgba(184,230,0,0.45); }
 }
+
+/* Visitors who ask their device for less motion never see the opening doors. */
+@media (prefers-reduced-motion: reduce) {
+  .welcome-doors { display: none; }
+}

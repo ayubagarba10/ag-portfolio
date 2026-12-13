@@ -2,30 +2,22 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { writingLabel } from '@/lib/site'
+import { useOwnerName } from '@/components/ui/OwnerName'
 
 const navLinks = [
   { href: '/',           label: 'Home'       },
   { href: '/projects',   label: 'Projects'   },
   { href: '/experience', label: 'Experience' },
   { href: '/about',      label: 'About'      },
-  { href: '/stories',    label: 'Stories'    },
+  { href: '/stories',    label: writingLabel },
   { href: '/connect',    label: 'Connect'    },
 ]
-
-let knownName = ''
 
 // children sit at the far right, to the left of the signed-in badge (see AuthIndicator).
 export default function TopNav({ children }: { children?: React.ReactNode }) {
   const pathname = usePathname()
-  const [name, setName] = useState(knownName)
-
-  useEffect(() => {
-    fetch('/api/profile')
-      .then(r => r.json())
-      .then(data => { if (data?.name) { knownName = data.name; setName(data.name) } })
-      .catch(() => {})
-  }, [])
+  const name = useOwnerName()
 
   return (
     <nav

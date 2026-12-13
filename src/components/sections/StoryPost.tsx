@@ -1,5 +1,6 @@
 'use client'
 
+import { cleanTitle } from '@/lib/site'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { plainText } from '@/lib/plain-text'
@@ -36,13 +37,13 @@ export default function StoryPost({ story, index }: { story: Story; index: numbe
       >
         {coverUrl && (
           <div className="relative h-52 overflow-hidden">
-            <SmartImage src={coverUrl} alt={cover?.alt_text || story.title} sizes="(max-width: 768px) 100vw, 600px" className="object-cover" />
+            <SmartImage src={coverUrl} alt={cover?.alt_text || cleanTitle(story.title)} sizes="(max-width: 768px) 100vw, 600px" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent" />
           </div>
         )}
         <div className="p-6">
           <time className="text-xs text-white/30">{date}</time>
-          <h3 className="text-white font-semibold text-lg mt-1 mb-3">{story.title}</h3>
+          <h3 className="text-white font-semibold text-lg mt-1 mb-3">{cleanTitle(story.title)}</h3>
           {story.content && (
             <p className="text-white/50 text-sm leading-relaxed line-clamp-4">{plainText(story.content)}</p>
           )}

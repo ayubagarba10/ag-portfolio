@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowLeft, ExternalLink, Link2, Check } from 'lucide-react'
 import MediaGallery from '@/components/ui/MediaGallery'
 import MarkdownRenderer from '@/components/ui/MarkdownRenderer'
+import { site } from '@/lib/site'
 
 interface Project {
   id: string
@@ -78,11 +79,23 @@ export default function ProjectDetail({
               {copied ? 'Copied!' : 'Share this page'}
             </button>
           </div>
+
+          <aside className="mt-8 rounded-2xl border border-brand/20 bg-brand/[0.04] p-5">
+            <h2 className="text-lg font-semibold text-white">Need something like this?</h2>
+            <p className="mt-1 text-sm text-white/60">Tell me about the process that eats your team's time and I'll tell you what I would automate.</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {site.calendarUrl && (
+                <a href={site.calendarUrl} target="_blank" rel="noopener noreferrer" className="btn-primary btn-pill">Book a free 20-min call</a>
+              )}
+              <Link href="/connect" className={site.calendarUrl ? 'btn-secondary btn-pill' : 'btn-primary btn-pill'}>Get in touch</Link>
+              <Link href="/projects" className="inline-flex items-center px-3 text-sm text-white/50 hover:text-white">All projects</Link>
+            </div>
+          </aside>
         </div>
 
         {/* Right — gallery */}
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <MediaGallery media={media} speedSeconds={project.gallery_speed || 5} />
+          <MediaGallery media={media} speedSeconds={project.gallery_speed || 5} label={project.title.trim()} />
         </div>
       </div>
     </div>

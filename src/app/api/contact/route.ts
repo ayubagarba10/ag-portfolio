@@ -18,7 +18,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'You have sent several messages already. Please try again later.' }, { status: 429 })
     }
 
-    const { sender_name, sender_email, message } = await request.json()
+    const { sender_name, sender_email, message, website } = await request.json()
+    if (typeof website === 'string' && website.trim()) return NextResponse.json({ ok: true })
 
     if (typeof sender_name !== 'string' || !sender_name.trim()) return NextResponse.json({ error: 'Name is required.' }, { status: 400 })
     if (typeof sender_email !== 'string' || !sender_email.trim() || !EMAIL_RE.test(sender_email)) return NextResponse.json({ error: 'A valid email is required.' }, { status: 400 })

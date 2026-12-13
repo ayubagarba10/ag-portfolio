@@ -1,15 +1,29 @@
-// The words and numbers on the home page that do not come from your profile.
-// Change them here. Your name, headline and photo are edited in the dashboard,
-// and the project count is counted from your projects automatically.
+// Wording on the home page that is not edited in the dashboard.
 export const landing = {
-  badge: 'Available for new opportunities',
+  // One specific line a hiring manager or client can act on.
+  badge: 'Available for freelance automation projects & full-time roles · US (Central time)',
+
+  // What Ayuba does, in one sentence a small-business owner understands. Replaces the dashboard tagline.
+  subhead: 'I build AI automations and web apps that take repetitive admin work off small-business teams, from bookkeeping to reporting.',
+
   focusAreas: ['AI & Automation', 'Full-Stack Development', 'Business Analytics'],
-  primaryButton: 'Explore My Work',
-  secondaryButton: "Let's Connect",
-  projectsLabel: 'Featured Projects',
-  years: { value: '4+ Years', label: 'Professional Experience' },
-  passion: { value: '100%', label: 'Passion for Innovation' },
-  // The photo is full length, so the circle zooms in to show you from the thighs up.
-  // Set to 1 if you upload a photo that is already cropped.
+
+  primaryButton: 'See my work',
+  bookButton: 'Book a free 20-min call',   // used when a calendar link is set in lib/site.ts
+  contactButton: 'Get in touch',           // used otherwise
+
+  // Results, not adjectives. `projects` is filled in from the number of projects on the site.
+  outcomes: [
+    { value: '4,500+', label: 'Transactions auto-categorized' },
+    { value: '4+ Years', label: 'In operations & finance' },
+  ],
+  projectsLabel: 'Projects built',
+
+  featuredHeading: 'Featured work',
+  featuredIntro: 'Real tools I have designed, built and shipped.',
+
+  // Tools actually used across the projects.
+  tools: ['n8n', 'Claude', 'Next.js', 'Supabase', 'Vercel'],
+
   photoZoom: 1.7,
 }

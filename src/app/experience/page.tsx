@@ -3,11 +3,9 @@ import PageShell from '@/components/ui/PageShell'
 import ExperienceCard from '@/components/sections/ExperienceCard'
 import MediaGallery from '@/components/ui/MediaGallery'
 import type { Metadata } from 'next'
+import { site, pageMeta } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'Experience — AG Portfolio',
-  description: 'My professional journey and career milestones.',
-}
+export const metadata: Metadata = pageMeta(site.titles.experience, site.descriptions.experience, '/experience')
 
 export default async function ExperiencePage() {
   const owner = await getOwner()
@@ -19,7 +17,7 @@ export default async function ExperiencePage() {
   return (
     <PageShell
       title="Experience"
-      subtitle="My professional journey and career milestones."
+      subtitle="From operations and finance to AI automation and software."
     >
       {experiencesWithMedia.length > 0 ? (
         <div className={`grid gap-10 ${allGalleryMedia.length > 0 ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1 max-w-3xl'}`}>
@@ -33,7 +31,7 @@ export default async function ExperiencePage() {
           {/* Right — sticky rotating gallery (only if images exist) */}
           {allGalleryMedia.length > 0 && (
             <div className="lg:sticky lg:top-6 lg:self-start">
-              <MediaGallery media={allGalleryMedia} speedSeconds={5} />
+              <MediaGallery media={allGalleryMedia} speedSeconds={5} label="Experience" />
             </div>
           )}
         </div>
