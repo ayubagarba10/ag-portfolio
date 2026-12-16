@@ -7,7 +7,7 @@ export const site = {
   // Contact routes shown in the footer, on Connect and on the home page.
   email: 'ayubagarba.usa@gmail.com',
   calendarUrl: 'https://calendly.com/ayubagarba-usa/free-20-min-intro-call',
-  githubUrl: '',    // e.g. 'https://github.com/your-name'
+  githubUrl: 'https://github.com/ayubagarba10',
   resumeUrl: '',    // e.g. '/ayuba-garba-resume.pdf' (put the PDF in the public folder)
 
   // The three projects shown under the home page hero, by their web address ending (slug).
