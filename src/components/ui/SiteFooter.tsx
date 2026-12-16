@@ -35,9 +35,6 @@ export default function SiteFooter({ name, links }: { name: string; links: Foote
               )}
             </li>
           ))}
-          <li>
-            <Link href="/login" className="inline-block py-1 text-white/30 hover:text-white/70 transition-colors">Owner login</Link>
-          </li>
         </ul>
       </div>
     </footer>

@@ -1,7 +1,7 @@
 // Wording on the home page that is not edited in the dashboard.
 export const landing = {
   // One specific line a hiring manager or client can act on.
-  badge: 'Available for freelance automation projects & full-time roles · US (Central time)',
+  badge: 'Open to freelance & full-time roles · US Central',
 
   // What Ayuba does, in one sentence a small-business owner understands. Replaces the dashboard tagline.
   subhead: 'I build AI automations and web apps that take repetitive admin work off small-business teams, from bookkeeping to reporting.',

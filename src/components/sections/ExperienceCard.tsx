@@ -24,8 +24,18 @@ function formatDate(d: string | null | undefined) {
   return new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', year: 'numeric' })
 }
 
+// Keep whole sentences so a card never ends mid-phrase ("…turning data in").
+function trimToSentence(text: string, max: number) {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max)
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '))
+  if (end > 60) return cut.slice(0, end + 1)
+  const space = cut.lastIndexOf(' ')
+  return (space > 0 ? cut.slice(0, space) : cut).replace(/[,;:\s]+$/, '') + '…'
+}
+
 export default function ExperienceCard({ experience: exp, index }: { experience: Experience; index: number }) {
-  const preview = plainText(exp.preview_text || exp.description).slice(0, 400)
+  const preview = trimToSentence(plainText(exp.preview_text || exp.description), 260)
   const cover = exp.media?.[0]
   const coverUrl = cover?.source_type === 'external_link' && cover?.external_url ? cover.external_url : cover?.url
   const href = exp.slug ? `/experience/${exp.slug}` : undefined
@@ -61,7 +71,7 @@ export default function ExperienceCard({ experience: exp, index }: { experience:
             </span>
           </div>
           {preview && (
-            <p className="text-white/50 text-sm leading-relaxed line-clamp-2 mt-2">{preview}</p>
+            <p className="text-white/50 text-sm leading-relaxed line-clamp-4 mt-2">{preview}</p>
           )}
           {href && (
             <p className="mt-3 text-xs font-medium text-brand group-hover:text-brand-soft flex items-center gap-1 transition-colors">
